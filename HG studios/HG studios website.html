@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HG Studios | Home</title>
+    <style>
+        /* Base Styles */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #000000;
+            color: #ffffff;
+            text-align: center;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #000;
+            padding: 1rem 5%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+        nav ul li {
+            margin-left: 20px;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        nav ul li a :hover {
+            text-decoration: none;
+            color: #9e0010;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .banner {
+            background-color: #000000;
+            padding: 60px 20px;
+            border-bottom: 1px solid #333;
+        }
+        .section {
+            background-color: rgb(196, 0, 0);
+            margin: 40px auto;
+            width: 80%;
+            max-width: 800px;
+            padding: 40px;
+            border-radius: 10px;
+            text-align: left;
+            color: #000;
+        }
+        .section h2 {
+            margin-top: 0;
+        }
+        .about-section {
+            background-color: #111; /* Dark background to match site */
+            padding: 40px;
+            border-top: 2px solid #ff0000; /* Red divider line */
+        }
+
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about-image {
+            width: 250px;
+            border: 3px solid #FFFFF6; /* Yellowish White border */
+            border-radius: 8px;
+        }
+
+        .about-text h2 {
+            color: #ff0000; /* Match your red cards */
+            font-family: "Times New Roman", serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .about-text ul {
+            list-style: none; /* Removes the dots */
+            padding: 0;
+            color: #FFFFF6; /* Yellowish White text */
+            line-height: 1.8;
+        }
+
+        .about-text li strong {
+            color: #ff0000; /* Makes the labels pop in red */
+        }
+
+        /* Hidden Screens Style (Like your Legal Screen) */
+        #productScreen, #socialScreen, #aboutScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            color: rgb(255, 255, 255);
+            padding: 50px;
+            box-sizing: border-box;
+            z-index: 9999;
+            overflow-y: auto;
+            text-align: left;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .product-card {
+            background: #da0000;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #380000;
+        }
+        .product-card h3 {
+            color: #ffffff;
+            margin-top: 0;
+        }
+        .product-card h4 {
+            color: #ffffcc; 
+            margin-top: 0;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 1.5rem;         /* Making it larger helps the outline look cleaner */
+            font-weight: bold;
+            letter-spacing: 0.15em;    /* More space prevents letters from touching */
+        }
+
+        .hidden {
+            display: none;
+        }
+        .back-btn {
+            background: #9e0010;
+            color: rgb(0, 0, 0);
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+         /* Legal Screen */
+        #legalScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: white;
+            color: black;
+            font-family: "Comic Sans MS", "Comic Sans", cursive;
+            padding: 50px;
+            box-sizing: border-box;
+            z-index: 9999;
+            overflow-y: auto;
+        }
+
+        .hidden { display: none; }
+    </style>
+    <link rel="icon" type="image/x-icon" href="Icon.png">
+</head>
+<body>
+
+<!-- MAIN WEBSITE CONTENT -->
+<div id="mainSite">
+    <nav>
+        <ul>
+            <li><a onclick="toggleAbout(true)">About</a></li>
+            <li><a onclick="toggleProducts(true)">Products</a></li>
+            <li><a onClick="toggleSocial(true)">Social</a></li>
+        </ul>
+    </nav>
+
+    <header class="banner" id="home">
+        <div class="banner-content">
+            <img src="Banner.png" alt="Banner Image">
+            <br>
+        </div>
+    </header>
+
+    <main class="content-body">
+        <section class="section">
+            <h2>Welcome to the HG Studios website</h2>
+            <p>Made by the owner of HG studios creator known as HyperGlitch we go to make a website so people can look at more HG studios content and content will continue growing and growing on the website as more and more get on.</p>
+        </section>
+    </main>
+    <main class="content-body">
+        <section class="about-section">
+            <div class="about-container">
+                <img src="HyperGlitch.png" alt="HyperGlitch Sketch" class="about-image">
+                <div class="about-text">
+                    <h2>About the Creator</h2>
+                    <ul>
+                        <li><strong>Name:</strong> HyperGlitch n' 0ut</li>
+                        <li><strong>Gender:</strong> Toaster</li>
+                        <li><strong>Height:</strong> 5'3</li>
+                        <li><strong>Role:</strong> Creator, founder, whatever of HG Studios</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- PRODUCTS SCREEN (Hidden by default) -->
+<div id="productScreen" class="hidden">
+    <button class="back-btn" onclick="toggleProducts(false)">← BACK TO HOME</button>
+    <h1>HGstudios™ Products</h1>
+    <hr border="1" color="#333">
+    <div class="product-grid">
+        <div class="product-card">
+            <h3>Websites 4 U</h3>
+            <p>You comission me to make a website and I will tell you the price before making the website so you can have a website.</p>
+            <small>email will go here when made</small>
+        </div>
+        <div class="product-card">
+            <h3>Quest</h3>
+            <p>An offial game made by HG studios</p>
+            <small><a href="https://hyperglitch2772.itch.io/quest-demos" style="color: rgb(30, 0, 150);">Quest</a></small>
+        </div>
+        <div class="product-card">
+            <h4>UPCOMING PRODUCTS</h4>
+            <h3>Pinch Pots(small plants & office supplies)</h3>
+            <p>Pinch pots handmade by me sold to you for a price of course.</p>
+            <small>Coming whenever</small>
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleProducts(show) {
+    if (show) {
+        document.getElementById('mainSite').classList.add('hidden');
+        document.getElementById('productScreen').classList.remove('hidden');
+        document.title = "HG studios | Products";
+        window.scrollTo(0,0);
+    } else {
+        document.getElementById('mainSite').classList.remove('hidden');
+        document.getElementById('productScreen').classList.add('hidden');
+        document.title = "HG studios | Home";
+    }
+}
+</script>
+
+<!-- SOCIALS SCREEN (Hidden by default) -->
+<div id="socialScreen" class="hidden">
+    <button class="back-btn" onclick="toggleSocial(false)">← BACK TO HOME</button>
+    <h1>HGstudios™ socials</h1>
+    <hr border="1" color="#333">
+    <div class="product-grid">
+        <div class="product-card">
+            <h3>Youtube</h3>
+            <a href="https://www.youtube.com/@HyperGlitch-animates" style="color: rgb(30, 0, 150);">HyperGlitch animates</a>
+        </div>
+        <div class="product-card">
+            <h3>Twitch</h3>
+            <a href="https://www.twitch.tv/hyperglitchall" style="color: rgb(30, 0, 150);">HyperGlitchAll</a>
+        </div>
+        <div class="product-card">
+            <h3>TikTok</h3>
+            <a href="https://www.tiktok.com/@hyperglitchanimatesplus" style="color: rgb(30, 0, 150);">TIKTOK</a>
+        </div>
+        <div class="product-card">
+            <h3>Itch.io</h3>
+            <a href="https://hyperglitch2772.itch.io/" style="color: rgb(30, 0, 150);">Itch.io</a>
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleSocial(show) {
+    if (show) {
+        document.getElementById('mainSite').classList.add('hidden');
+        document.getElementById('socialScreen').classList.remove('hidden');
+        document.title = "HG studios | Socials";
+        window.scrollTo(0,0);
+    } else {
+        document.getElementById('mainSite').classList.remove('hidden');
+        document.getElementById('socialScreen').classList.add('hidden');
+        document.title = "HG studios | Home";
+    }
+}
+</script>
+
+<!--ABOUT SCREEN-->
+<div id="aboutScreen" class="hidden">
+    <button class="back-btn" onclick="toggleAbout(false)">← BACK TO HOME</button>
+    <h1>HGstudios™ About</h1>
+    <hr border="1" color="#333">
+    <div class="product-grid">
+        <div class="product-card">
+            <p>About this website I wanted to make a website location for people to visit here at HG studios and with this official website people can get more HG studios website as well as this being a main hub of HG studios with links to everything HG studios.</p>
+            <div class="legal-link" onclick="toggleLegal(true)">HGstudios Privacy Policy and Terms of Service(<-link)</div>
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleAbout(show) {
+    if (show) {
+        document.getElementById('mainSite').classList.add('hidden');
+        document.getElementById('aboutScreen').classList.remove('hidden');
+        document.title = "HG studios | About";
+        window.scrollTo(0,0);
+    } else {
+        document.getElementById('mainSite').classList.remove('hidden');
+        document.getElementById('aboutScreen').classList.add('hidden');
+        document.title = "HG studios | Home";
+    }
+}
+</script>
+<!-- Blank Legal Screen -->
+    <div id="legalScreen" class="hidden">
+        <button onclick="toggleLegal(false)" style="background:black; color:white; border:none; padding:10px; font-family:'Comic Sans MS'; cursor:pointer;">← Back</button>
+        <h1>HGstudios™ Privacy Policy & Terms of Service</h1>
+        <hr border="1" color="black">
+        <p>This space is reserved for HGstudios™ legal documentation.</p>
+        <p>Here at HGstudios, while being made with no legal help at all, we have a policy when it comes to your privacy and also are terms of service going over what you can use from HGstudios and how to use it and also when using HGstudios brand websites and games how your privacy is handeled</p>
+        <hr border="1" color="black">
+        <p style="text-align: center;">Privacy Policy</p>
+        <hr border="1" color="black">
+        <p><strong>1. Data Collection</strong><br>
+        HGstudios does not collect, store, or share any personal data. Because our tools run directly in your web browser never actually leave your computer.</p>
+
+        <p><strong>2. Cookies and Tracking</strong><br>
+        We do not use tracking cookies, pixels, or third-party analytics. Your browsing habits are your own business.</p>
+
+        <p><strong>3. Use of Services</strong><br>
+        By using HGstudios software or websites you are saying you are willing to play HG studios games or use HG studios software our stuff is NSFK (Not Safe For Kids) you must be 13 or older to be able to understand the content we push out.</p>
+
+        <p><strong>4. Intellectual Property</strong><br>
+        The HGstudios™ brand and hardware branding are the property of HGstudios.</p>
+
+        <p><strong>5. Acceptance of Terms</strong><br>
+        By staying on this site you are showing that you are accepting are terms of service and privacy policy</p>
+        
+        <hr border="1" color="black">
+        <p style="text-align: center;">Terms of Service</p>
+        <hr border="1" color="black">
+
+        <p><strong>1. Fan Content Policy</strong><br>
+        HGstudios™ encourages the creation of fan content! However, to ensure the integrity of our projects, all fan-made content must follow these strict rules:</p>
+
+        <ul>
+            <li><strong>No Monetization:</strong> You are NOT allowed to use HGstudios content to make money. This includes selling the game, charging for access, or putting it behind a paywall.</li>
+            <li><strong>100% Free:</strong> Your project must be completely free for everyone.</li>
+            <li><strong>Zero Donations:</strong> You may not accept donations (Patreon, Ko-fi, etc.) in exchange for or in relation to fan content using our assets.</li>
+            <li><strong>No Asset Theft:</strong> You cannot claim HGstudios assets, lore, or code as your own creations.</li>
+            <li><strong>Custom Music:</strong> You MUST create or provide your own original soundtrack. Do not use HGstudios music in your fan projects.</li>
+        </ul>
+
+        <p><strong>1.5. Websites</strong></p>
+        With websites we are a bit more strict when it comes to websites using our property
+        
+        <ul>
+            <li><strong>NO THEMEING OF ANY OF OUR ADVERTISED WEBSITES</strong> You are 100% NOT alowed to use HG studios branded websites and thats final!</li>
+        </ul>
+
+        <p><strong>2. Mandatory Attribution</strong><br>
+        If you use any HGstudios assets or tools, you must provide clear and visible credit to <strong>HGstudios</strong> in your project’s description and credits screen.</p>
+
+        <p><strong>3. Termination of Use</strong><br>
+        HGstudios reserves the right to request the removal of any fan content that violates these terms or misrepresents the HGstudios™ brand.</p>
+
+        <p style="text-align: center; margin-top: 40px; font-weight: bold;">
+            FAILURE TO FOLLOW THESE RULES MAY RESULT IN A DMCA
+        </p>
+
+
+<p style="font-size: 0.8rem; margin-top: 50px;"><em>Last Updated: May of 2026</em></p>
+    </div>
+
+    <script>
+        const dropArea = document.getElementById('dropArea');
+        const fileInput = document.getElementById('fileInput');
+
+        dropArea.onclick = () => fileInput.click();
+
+        fileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                document.getElementById('output').src = event.target.result;
+                document.getElementById('resultArea').classList.remove('hidden');
+                dropArea.classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        });
+        function toggleLegal(show) {
+            if (show) {
+                document.getElementById('aboutScreen').classList.add('hidden');
+                document.getElementById('legalScreen').classList.remove('hidden');
+                document.title = "HG studios | Legal";
+            } else {
+                document.getElementById('aboutScreen').classList.remove('hidden');
+                document.getElementById('legalScreen').classList.add('hidden');
+                document.title = "HG studios | About";
+            }
+        }
+    </script>
+</body>
+</html>
